@@ -1,0 +1,21 @@
+{
+    "name": "AWS SAA - freeCodeCamp",
+    "image": "mcr.microsoft.com/devcontainers/universal:2-linux",
+    "features": {
+        "ghcr.io/devcontainers/features/python:1": {
+            "version": "3.9"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "amazonwebservices.aws-toolkit-vscode",
+                "ms-python.python"
+            ]
+        }
+    },
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y unzip curl && cd /workspaces && curl 'https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip' -o 'awscliv2.zip' && unzip awscliv2.zip && sudo ./aws/install && rm -rf awscliv2.zip aws/ && echo 'AWS CLI v2 installed!'",
+    "remoteEnv": {
+        "AWS_DEFAULT_REGION": "eu-west-1"
+    }
+}
